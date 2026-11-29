@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>プロセカ 支援先リスト</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+    <h1>プロセカ 支援先リスト</h1>
+    <p class="lead">イベントの種類・ユニット・キャラクターを選んで追加します。</p>
+
+    <div class="layout">
+      <div class="left">
+        <section class="card" aria-label="支援先を追加">
+          <p class="lbl">イベントの種類</p>
+          <div class="chips" id="cats"></div>
+          <p class="lbl">ユニット</p>
+          <div class="chips" id="units"></div>
+          <div id="charsWrap">
+            <p class="lbl">キャラクター</p>
+            <div class="chips" id="chars"></div>
+          </div>
+          <div id="cycleWrap">
+            <p class="lbl">周期</p>
+            <div class="chips" id="cycle"></div>
+          </div>
+          <div id="roundWrap">
+            <p class="lbl">周期</p><input type="text" id="round" placeholder="周期を入力（例: 7）（任意）" autocomplete="off">
+          </div>
+          <div id="puWrap">
+            <p class="lbl">PUキャラ　複数選択できます</p>
+            <div id="pu"></div>
+          </div>
+          <p class="lbl">鯖（サーバー）名</p>
+          <input type="text" id="server" placeholder="サーバー名を入力（任意）" autocomplete="off">
+          <p class="lbl">Twitterリンク</p>
+          <input type="text" id="tw" placeholder="Twitterのリンクを貼り付け（任意）" autocomplete="off">
+          <p class="lbl">メモ</p>
+          <input type="text" id="memo" placeholder="メモ（任意）" autocomplete="off">
+          <p class="err" id="err"></p>
+          <button class="add" id="add">追加する</button>
+        </section>
+      </div>
+      <div class="right">
+        <section class="card" aria-label="掛け持ち上限">
+          <p class="lbl">掛け持ち上限（イベントの種類ごと）</p>
+          <div class="limgrid" id="limits"></div>
+          <p class="hint">「なし」は上限なしです。イベントの種類・ユニット・キャラクター・周期が同じ支援先を追加すると、カウントが1増えます。</p>
+          <div id="reached"></div>
+        </section>
+
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <ul id="list"></ul>
+        <section class="card bk" aria-label="バックアップ">
+          <p class="lbl">バックアップ（エクスポート・インポート）</p>
+          <div class="btnrow"><button class="sub" id="exp">エクスポート</button><button class="sub" id="pick">ファイルを選ぶ</button>
+          </div>
+          <input type="file" id="file" accept=".json,application/json" style="display:none">
+          <textarea id="bk" rows="4" placeholder="エクスポートしたデータがここに出ます。読み込むときは、ここにデータを貼り付けるか、ファイルを選んでください。"
+            autocomplete="off" spellcheck="false"></textarea>
+          <div class="btnrow"><button class="sub" id="impAdd">追加で読み込む</button><button class="sub"
+              id="impRep">置き換えて読み込む</button></div>
+          <p class="hint" id="bkmsg">「追加」は今の登録を残したまま足します。「置き換え」は今の登録と掛け持ち上限をファイルの内容に入れ替えます。</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast"><span id="toastMsg"></span><button id="undo">元に戻す</button></div>
+
+  <script src="sekaiServerList.js"></script>
+</body>
+
+</html>
